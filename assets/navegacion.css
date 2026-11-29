@@ -1,0 +1,200 @@
+:root {
+  --rail-size: 68px;
+  --rail-logo: 44px;
+  --logo-left: calc((var(--rail-size) - var(--rail-logo)) / 2);
+  --logo-top: calc((var(--bar) - var(--rail-logo)) / 2);
+  --logo-bottom: calc(var(--logo-top) + var(--rail-logo));
+  --paper: #f7f6f0;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 70;
+  inset: 0 0 auto;
+  height: var(--bar);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-inline: calc(var(--logo-left) + var(--rail-logo) + 12px) 28px;
+  background: var(--nav-fallback, rgba(248, 250, 247, .88));
+  border-bottom: 1px solid var(--rule);
+  clip-path: inset(0);
+  transition: clip-path .48s var(--ease);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .topbar {
+    background: var(--nav-glass, rgba(248, 250, 247, .68));
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+}
+
+body.scrolled .topbar {
+  pointer-events: none;
+  clip-path: inset(var(--logo-top) calc(100% - var(--logo-left) - var(--rail-logo)) var(--logo-top) var(--logo-left));
+}
+
+.wordmark { justify-self: start; text-decoration: none }
+.brand-icon { display: block; width: var(--rail-logo); height: var(--rail-logo); flex: none }
+.brand-name {
+  color: var(--petrol);
+  font: 600 17px/1.1 var(--f);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand-name small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+.topbar ul { display: flex; gap: clamp(16px, 2vw, 34px); padding: 0; list-style: none }
+.topbar nav a { padding-block: 10px; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap }
+.topbar nav a:hover { text-decoration: underline; text-underline-offset: 5px }
+.header-actions { display: flex; align-items: center; justify-self: end }
+.topbar .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 4px;
+  min-height: 42px;
+  padding-inline: 17px;
+  color: var(--petrol);
+  border: 1px solid var(--petrol);
+  background: rgba(251, 250, 246, .48);
+}
+.topbar .btn:hover { background: var(--petrol); color: white }
+.menu-open {
+  position: fixed;
+  z-index: 79;
+  inset: calc((var(--bar) - 44px) / 2) 12px auto auto;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--petrol);
+  cursor: pointer;
+}
+.menu-open svg { width: 22px; height: 22px; stroke: currentColor }
+body.scrolled .menu-open {
+  inset: var(--bar) auto auto 0;
+  display: grid;
+  width: var(--rail-size);
+}
+body.scrolled .menu-open:focus-visible { outline-offset: -4px }
+
+.dock-logo {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: fixed;
+  z-index: 80;
+  top: var(--logo-top);
+  left: var(--logo-left);
+  width: var(--rail-logo);
+  height: var(--rail-logo);
+}
+.dock-logo:focus-visible { outline-offset: 3px }
+
+.dock {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 75;
+  width: var(--rail-size);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  background: rgba(248, 250, 248, .89);
+  border-right: 1px solid rgba(18, 59, 75, .17);
+  box-shadow: 8px 0 30px rgba(12, 49, 65, .09);
+  clip-path: inset(var(--logo-bottom) 0 calc(100% - var(--logo-bottom)) 0);
+  transition: clip-path .45s var(--ease), width .3s var(--ease-out), visibility 0s .45s;
+}
+@supports (backdrop-filter: blur(16px)) {
+  .dock {
+    background: rgba(248, 250, 248, .64);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+}
+.dock.visible {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0);
+  transition: clip-path .5s var(--ease) .22s, width .3s var(--ease-out);
+}
+body:not(.scrolled) .dock.visible { transition-delay: 0s }
+.dock.open { width: min(266px, 88vw) }
+.dock-link { display: flex; text-decoration: none; align-items: center; white-space: nowrap }
+.dock-link:focus-visible { outline-offset: -4px }
+.dock-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--bar) 0 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: safe center;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+body.scrolled .dock-list { padding-top: calc(var(--bar) + 44px) }
+.dock-link { min-height: clamp(36px, 8vh, 56px); padding-right: 14px; font-weight: 500 }
+.dock-link:hover, .dock-link:focus-visible { background: rgba(255,255,255,.62) }
+.dock-icon {
+  flex: 0 0 var(--rail-size);
+  display: grid;
+  place-items: center;
+  color: var(--petrol);
+}
+.dock-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dock-link[aria-current] {
+  color: var(--petrol);
+  font-weight: 600;
+  background: rgba(8,78,107,.1);
+  box-shadow: inset 2px 0 var(--petrol);
+}
+.dock-label { opacity: 0; transition: opacity .15s ease }
+.dock.open .dock-label { opacity: 1; transition-delay: .1s }
+
+@media (max-width: 1100px) {
+  .topbar { gap: 14px }
+  .topbar ul { gap: 16px }
+  .brand-name { font-size: 15px }
+}
+
+@media (max-width: 960px) {
+  .topbar { grid-template-columns: 1fr auto; padding-right: 68px }
+  .topbar nav { display: none }
+  .menu-open { display: grid }
+  .header-actions { gap: 8px }
+  .dock.open { box-shadow: 14px 0 50px rgba(12,49,65,.2) }
+}
+
+@media (max-width: 860px) {
+  :root { --rail-size: 44px; --rail-logo: 32px }
+  .dock-icon svg { width: 19px; height: 19px }
+  .topbar .btn { display: none }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .dock, .dock.visible, .dock-label, .dock.open .dock-label { transition: none }
+}

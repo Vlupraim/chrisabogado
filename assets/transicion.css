@@ -1,0 +1,48 @@
+.page-loader[hidden] {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: #fbfaf6;
+  transition: opacity .24s ease, visibility 0s .24s;
+}
+
+html[data-page-transition] .page-loader {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .18s ease;
+}
+
+html[data-page-transition="entering"] .page-loader { transition: none }
+
+.page-loader-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+}
+
+.page-loader-mark img { display: block; width: 44px; height: 44px }
+
+.page-loader-mark::before {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #d8e5e7;
+  border-top-color: #084e6b;
+  border-radius: 50%;
+  content: "";
+}
+
+html[data-page-transition] .page-loader-mark::before { animation: page-loader-spin .85s linear infinite }
+@keyframes page-loader-spin { to { transform: rotate(360deg) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader[hidden], html[data-page-transition] .page-loader { transition: none }
+  html[data-page-transition] .page-loader-mark::before { animation: none }
+}
