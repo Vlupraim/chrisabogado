@@ -83,11 +83,6 @@ body.scrolled .topbar {
   cursor: pointer;
 }
 .menu-open svg { width: 22px; height: 22px; stroke: currentColor }
-body.scrolled .menu-open {
-  inset: var(--bar) auto auto 0;
-  display: grid;
-  width: var(--rail-size);
-}
 body.scrolled .menu-open:focus-visible { outline-offset: -4px }
 
 .dock-logo {
@@ -160,7 +155,6 @@ body:not(.scrolled) .dock.visible { transition-delay: 0s }
   overflow: hidden auto;
   scrollbar-width: none;
 }
-body.scrolled .dock-list { padding-top: calc(var(--bar) + 44px) }
 .dock-link { min-height: clamp(36px, 8vh, 56px); padding-right: 14px; font-weight: 500 }
 .dock-link:hover, .dock-link:focus-visible { background: rgba(255,255,255,.62) }
 .dock-icon {
@@ -199,6 +193,15 @@ body.scrolled .dock-list { padding-top: calc(var(--bar) + 44px) }
   .menu-open { display: grid }
   .header-actions { gap: 8px }
   .dock.open { box-shadow: 14px 0 50px rgba(12,49,65,.2) }
+}
+
+@media (max-width: 960px), (hover: none), (pointer: coarse) {
+  body.scrolled .menu-open {
+    inset: var(--bar) auto auto 0;
+    display: grid;
+    width: var(--rail-size);
+  }
+  body.scrolled .dock-list { padding-top: calc(var(--bar) + 44px) }
 }
 
 @media (max-width: 860px) {
