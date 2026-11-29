@@ -122,6 +122,8 @@ h1, h2, p { margin: 0 }
 .bio-action:hover { background: var(--red-dark); border-color: var(--red-dark) }
 .bio-action strong { font-size: 1.0625rem; font-weight: 600 }
 .bio-action span { font-size: .875rem }
+.bio-action.cta-red { --cta-pulse-spread: 5px; padding-inline: 32px }
+.bio-actions .cta-red:nth-child(2) { --cta-pulse-delay: .9s }
 .bio-upcoming {
   width: 100%;
   margin-top: 9px;

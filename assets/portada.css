@@ -70,6 +70,8 @@
   margin-top: 24px;
 }
 .hero .btn, .path .btn, .about-text .btn { border-radius: 4px }
+.hero .advice-link { min-height: 44px; padding-inline: 13px; border: 1px solid var(--petrol); color: var(--petrol) }
+.hero .advice-link:hover { background: rgba(8,78,107,.08) }
 .hero-figure {
   --portrait-fade-start: 88%;
   position: relative;
@@ -208,7 +210,7 @@
   .hero h1 { margin-block: 12px; font-size: clamp(33px, 6.7vw, 55px) }
   .hero .wrap { width: auto; grid-template-columns: 1fr; align-content: start; gap: 14px; padding-top: clamp(12px, 3.2vh, 31px) }
   .hero-copy { padding-bottom: 0; margin-inline: auto; transform: translateX(calc(-12vw * var(--hero-exit, 0))) }
-  .hero-actions { margin-top: 18px }
+  .hero-actions { margin-top: 18px; column-gap: 13px }
   .hero-figure {
     --portrait-fade-start: 74%;
     right: 0;

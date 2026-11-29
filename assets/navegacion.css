@@ -118,29 +118,14 @@ body.scrolled .dock-logo .brand-caption {
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
-  background: rgba(248, 250, 248, .89);
-  border-right: 1px solid rgba(18, 59, 75, .17);
-  box-shadow: 8px 0 30px rgba(12, 49, 65, .09);
+  background: rgba(208, 232, 239, .22);
+  border-right: 1px solid rgba(198, 227, 234, .38);
+  box-shadow: inset -1px 0 rgba(244, 253, 255, .24), 8px 0 24px rgba(12, 49, 65, .08);
   clip-path: inset(var(--logo-bottom) 0 calc(100% - var(--logo-bottom)) 0);
   transition: clip-path .45s var(--ease), width .3s var(--ease-out), visibility 0s .45s;
 }
 @supports (backdrop-filter: blur(16px)) {
-  .dock {
-    background: rgba(235, 247, 249, .43);
-    backdrop-filter: blur(22px) saturate(170%);
-    border-right-color: rgba(193, 222, 229, .55);
-    box-shadow: inset -1px 0 rgba(244, 253, 255, .34), 8px 0 24px rgba(12, 49, 65, .08);
-  }
-  .dock.open { background: rgba(237, 248, 250, .55) }
-  .dock.open .dock-link:not(:hover, :focus-visible, [aria-current]) { background: rgba(247, 252, 250, .38) }
-  .dock.open .dock-link[aria-current] { background: rgba(214, 239, 246, .74) }
-  .dock:not(.open) .dock-icon svg,
-  body.scrolled .menu-open svg {
-    box-sizing: content-box;
-    padding: 5px;
-    border-radius: 8px;
-    background: rgba(244, 251, 251, .62);
-  }
+  .dock { backdrop-filter: blur(18px) saturate(145%) }
 }
 .dock.visible {
   visibility: visible;
@@ -150,7 +135,7 @@ body.scrolled .dock-logo .brand-caption {
 }
 body:not(.scrolled) .dock.visible { transition-delay: 0s }
 .dock.open { width: min(266px, 88vw) }
-.dock-link { display: flex; text-decoration: none; align-items: center; white-space: nowrap }
+.dock-link { display: flex; text-decoration: none; align-items: center; white-space: nowrap; color: var(--petrol) }
 .dock-link:focus-visible { outline-offset: -4px }
 .dock-list {
   list-style: none;
@@ -165,12 +150,11 @@ body:not(.scrolled) .dock.visible { transition-delay: 0s }
   scrollbar-width: none;
 }
 .dock-link { min-height: clamp(36px, 8vh, 56px); padding-right: 14px; font-weight: 500 }
-.dock-link:hover, .dock-link:focus-visible { background: rgba(255,255,255,.62) }
+.dock-link:hover, .dock-link:focus-visible { background: rgba(159,209,226,.28) }
 .dock-icon {
   flex: 0 0 var(--rail-size);
   display: grid;
   place-items: center;
-  color: var(--petrol);
 }
 .dock-icon svg {
   width: 20px;
@@ -182,11 +166,12 @@ body:not(.scrolled) .dock.visible { transition-delay: 0s }
   stroke-linecap: round;
 }
 .dock-link[aria-current] {
-  color: var(--petrol);
   font-weight: 600;
-  background: rgba(8,78,107,.1);
-  box-shadow: inset 2px 0 var(--petrol);
+  background: rgba(109,178,201,.23);
+  box-shadow: inset 2px 0 currentColor;
 }
+.dock-link, body.scrolled .menu-open { transition: color .22s ease, background-color .22s ease }
+.dock-link.on-dark, body.scrolled .menu-open.on-dark { color: #edf8fb }
 .dock-label { opacity: 0; transition: opacity .15s ease }
 .dock.open .dock-label { opacity: 1; transition-delay: .1s }
 
@@ -219,5 +204,5 @@ body:not(.scrolled) .dock.visible { transition-delay: 0s }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topbar, body.scrolled .topbar, .dock-logo, .dock-logo .brand-caption, .dock, .dock.visible, .dock-label, .dock.open .dock-label { transition: none }
+  .topbar, body.scrolled .topbar, .dock-logo, .dock-logo .brand-caption, .dock, .dock.visible, .dock-link, body.scrolled .menu-open, .dock-label, .dock.open .dock-label { transition: none }
 }

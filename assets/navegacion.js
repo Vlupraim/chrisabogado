@@ -4,7 +4,8 @@
   const logo = document.getElementById("dockLogo");
   const menuButton = document.getElementById("mOpen");
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
-  const dockLinks = Array.from(dock.querySelectorAll('a[href^="#"]'));
+  const dockRows = Array.from(dock.querySelectorAll(".dock-link"));
+  const dockLinks = dockRows.filter(link => link.getAttribute("href").startsWith("#"));
   const sections = dockLinks.map(link => document.querySelector(link.hash));
   const darkBrandSurfaces = Array.from(document.querySelectorAll("[data-dark-brand]"));
   const hero = document.querySelector("[data-scroll-hero]");
@@ -24,15 +25,19 @@
     const focusWasInHeader = topbar.contains(document.activeElement);
 
     document.body.classList.toggle("scrolled", detached);
-    const brandCenter = logo.offsetHeight / 2;
-    document.body.classList.toggle("brand-on-dark", darkBrandSurfaces.some(surface => {
-      const {top, bottom} = surface.getBoundingClientRect();
-      return top <= brandCenter && bottom > brandCenter;
-    }));
     topbar.inert = detached || manualOpen;
     dock.inert = !visible;
     dock.classList.toggle("visible", visible);
     dock.classList.toggle("open", open);
+    const darkBands = darkBrandSurfaces.map(surface => surface.getBoundingClientRect());
+    const onDarkAt = y => darkBands.some(({top, bottom}) => top <= y && bottom > y);
+    document.body.classList.toggle("brand-on-dark", onDarkAt(logo.offsetHeight / 2));
+    if (visible) {
+      [menuButton, ...dockRows].forEach(item => {
+        const {top, height} = item.getBoundingClientRect();
+        item.classList.toggle("on-dark", onDarkAt(top + height / 2));
+      });
+    }
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "Cerrar secciones" : "Abrir secciones");
     if (hero) {
