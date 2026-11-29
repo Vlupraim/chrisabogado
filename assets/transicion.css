@@ -26,9 +26,9 @@ html[data-page-transition="entering"] .page-loader { transition: none }
   place-items: center;
   width: 86px;
   height: 86px;
+  --mark-width: 49px;
+  color: #155066;
 }
-
-.page-loader-mark img { display: block; width: 44px; height: 44px }
 
 .page-loader-mark::before {
   position: absolute;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 328" fill="#07516a">
+  <!-- M abierta y Z independientes: proporciones de la firma de referencia. -->
+  <path d="M6 205V17Q6 5 17 5Q24 5 29 13L100 121L174 8V45L100 158L28 49V205Z"/>
+  <path d="M201 8H351Q363 8 363 20Q363 25 359 30L230 183H363V205H201V183L331 30H201Z"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-weight="400" text-anchor="middle">
+    <text x="184" y="275" font-size="49" textLength="365" lengthAdjust="spacing">ABOGADOS</text>
+    <text x="184" y="314" font-size="21" textLength="288" lengthAdjust="spacing">ESTUDIO BOUTIQUE</text>
+  </g>
+</svg>

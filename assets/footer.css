@@ -11,7 +11,13 @@
   gap: clamp(16px, 3vw, 36px);
   width: fit-content;
 }
-.footer-studio-mark { display: block; flex: none; width: clamp(75px, 9vw, 120px); color: #fff }
+.footer-studio-mark {
+  display: block;
+  flex: none;
+  width: clamp(75px, 9vw, 120px);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
 .footer-name {
   color: #fff;
   font-size: clamp(25px, 3.6vw, 46px);
