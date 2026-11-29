@@ -14,7 +14,7 @@
 
 .brand-caption {
   display: block;
-  font: 550 11px/1.13 "Montserrat Marca", system-ui, sans-serif;
+  font: 550 clamp(14px, 1.2vw, 17px)/1.13 "Montserrat Marca", system-ui, sans-serif;
   letter-spacing: .07em;
   text-align: center;
   text-transform: uppercase;
@@ -24,7 +24,7 @@
 .brand-caption small {
   display: block;
   margin-top: 3px;
-  font-size: 8px;
+  font-size: clamp(9px, .8vw, 11px);
   font-weight: 500;
   letter-spacing: .24em;
 }

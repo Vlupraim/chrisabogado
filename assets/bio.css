@@ -72,12 +72,9 @@ h1, h2, p { margin: 0 }
   background: #fbfaf6;
 }
 .bio-header a {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
+  display: block;
   width: fit-content;
   margin-inline: auto;
-  --mark-width: 42px;
   color: #155066;
   text-decoration: none;
 }

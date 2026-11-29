@@ -76,24 +76,28 @@ body.scrolled .menu-open:focus-visible { outline-offset: -4px }
   top: 0;
   left: var(--logo-left);
   display: grid;
-  justify-items: center;
+  justify-items: start;
   align-content: center;
-  gap: 5px;
-  width: clamp(116px, 10vw, 142px);
+  width: max-content;
   height: var(--bar);
+  padding-inline: clamp(8px, 1vw, 14px);
   color: #155066;
   text-decoration: none;
 }
+.dock-logo .brand-mark { display: none }
 body.scrolled .dock-logo {
-  --mark-width: calc(var(--rail-logo) * .76);
+  --mark-width: calc(var(--rail-logo) * .79);
   --mark-filter: brightness(0) invert(1);
   top: var(--logo-top);
   width: var(--rail-logo);
   height: var(--rail-logo);
+  justify-items: center;
+  padding: 0;
   border-radius: 4px;
   background: #155066;
   color: white;
 }
+body.scrolled .dock-logo .brand-mark { display: block }
 body.scrolled .dock-logo .brand-caption { display: none }
 .dock-logo:focus-visible { outline-offset: 3px }
 
