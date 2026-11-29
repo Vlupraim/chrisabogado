@@ -122,8 +122,20 @@ body.scrolled .menu-open:focus-visible { outline-offset: -4px }
 }
 @supports (backdrop-filter: blur(16px)) {
   .dock {
-    background: rgba(248, 250, 248, .64);
-    backdrop-filter: blur(16px) saturate(150%);
+    background: rgba(235, 247, 249, .43);
+    backdrop-filter: blur(22px) saturate(170%);
+    border-right-color: rgba(193, 222, 229, .55);
+    box-shadow: inset -1px 0 rgba(244, 253, 255, .34), 8px 0 24px rgba(12, 49, 65, .08);
+  }
+  .dock.open { background: rgba(237, 248, 250, .55) }
+  .dock.open .dock-link:not(:hover, :focus-visible, [aria-current]) { background: rgba(247, 252, 250, .38) }
+  .dock.open .dock-link[aria-current] { background: rgba(214, 239, 246, .74) }
+  .dock:not(.open) .dock-icon svg,
+  body.scrolled .menu-open svg {
+    box-sizing: content-box;
+    padding: 5px;
+    border-radius: 8px;
+    background: rgba(244, 251, 251, .62);
   }
 }
 .dock.visible {

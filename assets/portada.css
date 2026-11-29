@@ -174,46 +174,6 @@
   to { opacity: 1; transform: none }
 }
 
-.site-footer {
-  padding-block: clamp(50px, 7vw, 94px) clamp(42px, 5.5vw, 76px);
-  background: radial-gradient(ellipse at 10% 0%, #144e64, transparent 68%), var(--petrol-d);
-  color: #ebf3f3;
-}
-.site-footer .wrap { width: min(1240px, 100% - 156px) }
-.footer-card {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 3vw, 36px);
-  width: fit-content;
-}
-.footer-studio-mark { display: block; flex: none; width: clamp(75px, 9vw, 120px); color: var(--petrol-d) }
-.footer-name {
-  color: #fff;
-  font-size: clamp(25px, 3.6vw, 46px);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.footer-role { margin-top: 5px; color: #d6e7e9; font-size: clamp(15px, 1.6vw, 20px) }
-.footer-card address { margin-top: 12px; font-size: 15px; font-style: normal }
-.footer-card ul, .footer-links ul { list-style: none }
-.footer-card address ul { display: flex; flex-wrap: wrap; gap: 3px 18px }
-.footer-card address a { overflow-wrap: anywhere }
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 42px;
-  padding-top: 27px;
-  border-top: 1px solid rgba(220, 242, 245, .23);
-}
-.footer-links h2 { margin: 0 0 9px; color: #fff; font-size: 16px; font-weight: 600 }
-.footer-links li + li { margin-top: 4px }
-.footer-links a { font-size: 15px }
-.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px }
-.site-footer a:focus-visible { outline-color: #fff }
-
 @media (min-width: 741px) and (max-width: 1160px) {
   .hero .wrap { width: min(100% - 120px, 1050px); gap: clamp(20px, 3vw, 35px) }
   .hero h1 { font-size: clamp(36px, 4.5vw, 52px) }
@@ -258,11 +218,6 @@
     transform: translateX(calc(12vw * var(--hero-exit, 0)));
   }
   .hero::before { inset: 26% 0 0; mask-image: linear-gradient(180deg, transparent, #000 54%) }
-}
-
-@media (max-width: 580px) {
-  .footer-card { flex-direction: column; align-items: flex-start }
-  .footer-links { grid-template-columns: 1fr; margin-top: 30px }
 }
 
 @media (prefers-reduced-motion: reduce) {
