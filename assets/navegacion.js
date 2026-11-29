@@ -6,6 +6,7 @@
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
   const dockLinks = Array.from(dock.querySelectorAll('a[href^="#"]'));
   const sections = dockLinks.map(link => document.querySelector(link.hash));
+  const darkBrandSurfaces = Array.from(document.querySelectorAll("[data-dark-brand]"));
   const hero = document.querySelector("[data-scroll-hero]");
   let detached = false;
   let manualOpen = false;
@@ -23,6 +24,11 @@
     const focusWasInHeader = topbar.contains(document.activeElement);
 
     document.body.classList.toggle("scrolled", detached);
+    const brandCenter = logo.offsetHeight / 2;
+    document.body.classList.toggle("brand-on-dark", darkBrandSurfaces.some(surface => {
+      const {top, bottom} = surface.getBoundingClientRect();
+      return top <= brandCenter && bottom > brandCenter;
+    }));
     topbar.inert = detached || manualOpen;
     dock.inert = !visible;
     dock.classList.toggle("visible", visible);
